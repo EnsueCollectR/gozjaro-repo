@@ -1,0 +1,28 @@
+[package]
+name = "hyprland-protocols"
+version = "825b713"
+release = 1
+desc = "Hyprland Wayland protocol extensions"
+license = "MIT"
+depends = ["hyprwayland-scanner", "wayland-protocols"]
+build_depends = ["cmake", "hyprwayland-scanner", "wayland-protocols"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/hyprland-protocols-825b713.tar.gz", sha256 = "01ca0fb884cbb80f521f1ece3cd0a39af4ba20f8467c3b4a2064cf48c0c4379f" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr",
+    "cmake --build build -j$(nproc)",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

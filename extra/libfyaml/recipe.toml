@@ -1,0 +1,29 @@
+[package]
+name = "libfyaml"
+version = "0.8.0"
+release = 1
+desc = "libfyaml: simple YAML parsing library (C)"
+license = "MIT"
+depends = ["glibc"]
+build_depends = ["gcc", "make", "autoconf", "automake", "libtool"]
+
+[source]
+urls = [
+    { url = "https://github.com/pantoniou/libfyaml/archive/refs/heads/master.tar.gz", sha256 = "25bab4712324a014184213833143642a6924e4324c5ee79647c3242203e110ae" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "autoreconf -fi",
+    "./configure --prefix=/usr --libdir=/usr/lib --disable-gtk-doc --disable-html-doc --disable-pdf-doc --disable-man-doc CFLAGS=\"-D_GNU_SOURCE\"",
+    "make",
+    "",
+    "DESTDIR=\"$DESTDIR\" make install",
+    "sed -i \"s/^Version:.*/Version: 1.0.0/\" \"$DESTDIR\"/usr/lib/pkgconfig/libfyaml.pc",
+]
+[install]
+post = []
+files = "auto"
+backup = []

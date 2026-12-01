@@ -1,0 +1,28 @@
+[package]
+name = "libseat"
+version = "0.9.3"
+release = 1
+desc = "Client library for seatd (seat input multiplexing) — built from the seatd project"
+license = "MIT"
+depends = ["wayland", "libev"]
+build_depends = ["wayland", "libev", "meson", "ninja", "pkgconf"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/seatd-0.9.3.tar.gz", sha256 = "302564d54d8e28191fadfd734f2675ecb0c9e0615a58011b89ef15dfa4dbaa96" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "meson setup . build --prefix=/usr --libdir=lib --buildtype=release -Dserver=disabled -Dlibseat-seatd=enabled -Dlibseat-logind=auto -Dlibseat-builtin=disabled -Dman-pages=disabled",
+    "ninja -C build",
+    "DESTDIR=$DESTDIR ninja -C build install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

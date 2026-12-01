@@ -4,31 +4,24 @@ version = "3.54.3"
 release = 1
 desc = "Evolution Data Server (contacts/calendar storage daemon)"
 license = "LGPL-2.1-or-later"
-depends = ["glib2", "gnutls"]
+depends = ["glib2", "gnutls", "libical", "libsecret", "libxml2", "sqlite"]
 build_depends = ["glib2", "gobject-introspection"]
 
 [source]
 urls = [
-    { url = "https://download.gnome.org/sources/evolution-data-server/3.54/evolution-data-server-3.54.3.tar.xz" , sha256 = "5108dc38ee5cc1f8ef9155e87f6c4129f9644550a0962c5ae23ff807b57cb8d0"},
+    { url = "https://download.gnome.org/sources/evolution-data-server/3.54/evolution-data-server-3.54.3.tar.xz", sha256 = "5108dc38ee5cc1f8ef9155e87f6c4129f9644550a0962c5ae23ff807b57cb8d0" },
 ]
 patches = []
 
 [build]
 system = "raw"
 steps = [
-    "# EDS 3.54 generation is CMake-based; optional backends auto-detect",
-    "cmake \\",
-    "-B build \\",
-    "-G Ninja \\",
-    "-DCMAKE_BUILD_TYPE=release \\",
-    "-DCMAKE_INSTALL_PREFIX=/usr \\",
-    "-DCMAKE_INSTALL_LIBDIR=lib \\",
-    "-DENABLE_TESTS=OFF \\",
-    "-DENABLE_EXAMPLES=OFF",
+    "# EDS 3.54 CMake; rename shadowed bool var, guard oauth2 test, link sqlite3 for libsoup",
+    "sed -i 's/gint bool /gint bval /g; s/; bool &&/; bval \\&\\&/g; s/!bool &&/!bval \\&\\&/g; s/bool = bool &&/bval = bval \\&\\&/g; s/= bool;/= bval;/g; s/bool |= r1/bval |= r1/g' src/camel/camel-sexp.c src/libedataserver/e-sexp.c || true",
+    "sed -i 's|file(READ \\${_binary_dir_to_file} _google_oauth2_scheme)|if(EXISTS \\${_binary_dir_to_file})\\n\\tfile(READ \\${_binary_dir_to_file} _google_oauth2_scheme)\\n\\telse()\\n\\tset(_google_oauth2_scheme)\\n\\tendif()|' data/CMakeLists.txt || true",
+    "cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DENABLE_TESTS=OFF -DENABLE_EXAMPLES=OFF -DWITH_KRB5=OFF -DWITH_OPENLDAP=OFF -DWITH_SMIME=OFF -DWITH_NSPR_INCLUDES=/usr/include/nspr -DWITH_NSPR_LIBS=/usr/lib -DWITH_NSS_INCLUDES=/usr/include/nss3 -DWITH_NSS_LIBS=/usr/lib -DENABLE_GTK=OFF -DENABLE_GTK4=OFF -DENABLE_GOA=OFF -DENABLE_OAUTH2_WEBKITGTK=OFF -DENABLE_OAUTH2_WEBKITGTK4=OFF -DENABLE_WEATHER=OFF -DENABLE_CANBERRA=OFF -DWITH_LIBDB=OFF -DWITH_GOOGLE_CLIENT_ID=\\ -DCMAKE_C_STANDARD_LIBRARIES=-lsqlite3 -DCMAKE_CXX_STANDARD_LIBRARIES=-lsqlite3",
     "cmake --build build",
-    "",
-    "",
-    "DESTDIR=$DESTDIR cmake --install build",
+    "DESTDIR=\"$DESTDIR\" cmake --install build",
 ]
 
 [install]

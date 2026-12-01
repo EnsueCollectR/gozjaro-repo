@@ -1,0 +1,28 @@
+[package]
+name = "hyprutils"
+version = "1bcbf83"
+release = 1
+desc = "Utilities and misc for Hyprland"
+license = "MIT"
+depends = ["pixman"]
+build_depends = ["cmake", "pixman", "glib2"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/hyprutils-1bcbf83.tar.gz", sha256 = "937e92161b64d4fa66d7a1dff3a5bd31c5193cf900f54f467102f0562a3a0f08" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr",
+    "cmake --build build -j$(nproc)",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

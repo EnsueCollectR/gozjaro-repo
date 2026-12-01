@@ -2,7 +2,7 @@
 name = "icu"
 version = "78.3"
 release = 1
-desc = "International Components for Unicode library"
+desc = "International Components for Unicode library (e-d-s / libsoup i18n)"
 license = "MIT"
 depends = []
 build_depends = []
@@ -14,10 +14,16 @@ urls = [
 patches = []
 
 [build]
+system = "raw"
 steps = [
     "cd source",
-    "./configure --prefix=/usr --sysconfdir=/etc --mandir=/usr/share/man --sbindir=/usr/bin",
+    "./configure --prefix=/usr --sysconfdir=/etc --disable-samples --disable-tests --enable-static",
     "make",
-    "make DESTDIR=$DESTDIR install",
-    "install -Dm644 ../LICENSE $DESTDIR/usr/share/licenses/icu/LICENSE",
+    "DESTDIR=\"$DESTDIR\" make install",
+    "install -Dm644 ../LICENSE \"$DESTDIR/usr/share/licenses/icu/LICENSE\""
 ]
+
+[install]
+post = []
+files = "auto"
+backup = []

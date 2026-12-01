@@ -1,0 +1,26 @@
+[package]
+name = "libxfont2"
+version = "2.0.9"
+release = 1
+desc = "X.Org font library v2 (provides xfont2.pc for xorg-server)"
+license = "MIT"
+depends = ["xorgproto", "libxcb", "libx11"]
+build_depends = ["gcc", "make", "binutils", "pkgconf", "fontenc", "fontsproto", "xproto", "xtrans", "zlib", "libxcb", "libx11"]
+
+[source]
+urls = [{ url = "http://127.0.0.1:8931/libXfont2-2.0.9-autogen.tar.gz", sha256 = "e92ee99db52f3de995cc6229ba8add02040022bf06a24980d339df328a72337b" }]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --disable-freetype",
+    "make",
+    "DESTDIR=$DESTDIR make install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

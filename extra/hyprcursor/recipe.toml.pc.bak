@@ -1,0 +1,27 @@
+[package]
+name = "hyprcursor"
+version = "368a376"
+release = 1
+desc = "Cursor handling for Hyprland"
+license = "MIT"
+depends = ["hyprlang"]
+build_depends = ["cmake", "hyprlang"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/hyprcursor-368a376.tar.gz", sha256 = "f1b75233856fd45b75355b13ae242ed61611e7f07eca10cd7f072e6efe64a4e5" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr",
+    "cmake --build build -j$(nproc)",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

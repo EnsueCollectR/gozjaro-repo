@@ -1,0 +1,27 @@
+[package]
+name = "tomlplusplus"
+version = "3.5.1"
+release = 1
+desc = "Header-only C++17 TOML parser and serializer (toml++)"
+license = "MIT"
+depends = []
+build_depends = ["cmake"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/tomlplusplus.tar.gz", sha256 = "b30b349a3a0d14060138a565a45f4b5d1bdec8487f0c88d677714a8d0fcde98a" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr",
+    "cmake --build build",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

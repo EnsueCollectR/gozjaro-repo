@@ -1,0 +1,29 @@
+[package]
+name = "muparser"
+version = "2.3.6"
+release = 1
+desc = "Fast math expression parser"
+license = "BSD-2-Clause"
+depends = []
+build_depends = []
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/muparser.tar.gz", sha256 = "221c1f25c1e163664246850edbaabb36aaa00db9a847a9324bb0ff4a11fee192" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DENABLE_OPENMP=OFF -DENABLE_SAMPLES=OFF -DCMAKE_BUILD_TYPE=Release",
+    "cmake --build build -j",
+    "DESTDIR=$DESTDIR cmake --install build",
+    "mkdir -p $DESTDIR/usr/lib/pkgconfig",
+    "{ echo \"Name: muparser\"; echo \"Description: Fast math expression parser\"; echo \"Version: 2.3.6\"; echo \"Cflags: -I/usr/include\"; echo \"Libs: -L/usr/lib -lmuparser\"; } > $DESTDIR/usr/lib/pkgconfig/muparser.pc",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

@@ -1,0 +1,27 @@
+[package]
+name = "glib-networking"
+version = "2.80.1"
+release = 1
+desc = "glib-networking - GLib GIO TLS (gnutls) backend for libsoup"
+license = "LGPL-2.1"
+depends = ["glib", "gnutls"]
+build_depends = []
+
+[source]
+urls = [
+    { url = "https://download.gnome.org/sources/glib-networking/2.80/glib-networking-2.80.1.tar.xz", sha256 = "b80e2874157cd55071f1b6710fa0b911d5ac5de106a9ee2a4c9c7bee61782f8e" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "meson setup . build -Dprefix=/usr -Dlibdir=lib -Dlibproxy=disabled -Dgnome_proxy=disabled -Dinstalled_tests=false",
+    "ninja -C build",
+    "DESTDIR=\"$DESTDIR\" ninja -C build install"
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

@@ -1,0 +1,29 @@
+[package]
+name = "gvdb"
+version = "1.0"
+release = 1
+desc = "GNOME video database"
+license = "MIT"
+depends = ["glib2"]
+build_depends = ["meson", "ninja", "glib2"]
+
+[source]
+urls = [
+    { url = "https://gitlab.gnome.org/GNOME/gvdb/-/archive/main/gvdb-main.tar.gz", sha256 = "99ed5f69c8122676ac587f2c6a8930e46f692786bc6dda827d34cb1c05fd5929" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "meson setup . build --prefix=/usr --buildtype=release",
+    "ninja -C build",
+    "",
+    "",
+    "DESTDIR=\"$DESTDIR\" ninja -C build install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

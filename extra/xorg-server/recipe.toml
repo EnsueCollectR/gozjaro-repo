@@ -5,13 +5,13 @@ release = 1
 desc = "Xorg X server"
 license = "MIT"
 depends = ["libx11", "libxext", "libxfixes", "libxi", "libxrender", "libxrandr", "pixman", "mesa", "libdrm", "libinput"]
-build_depends = ["meson", "ninja", "xorgproto", "libxcb", "mesa", "libdrm", "libxi", "libxrender", "libxrandr", "pixman", "libinput"]
+build_depends = ["nettle", "libpciaccess", "libxcvt", "meson", "ninja", "xorgproto", "libxcb", "mesa", "libdrm", "libxi", "libxrender", "libxrandr", "pixman", "libinput", "libxfont2", "fontsproto", "xproto", "xtrans", "zlib"]
 
 [source]
 urls = [
     { url = "https://xorg.freedesktop.org/archive/individual/xserver/xorg-server-21.1.14.tar.xz", sha256 = "8f2102cebdc4747d1656c1099ef610f5063c7422c24a177e300de569b354ee35" },
 ]
-patches = []
+patches = ["xorg-server-nettle40-sha1.patch"]
 
 [build]
 system = "raw"
@@ -19,6 +19,7 @@ steps = [
     "# converted from gozjaro-pkgs PKGBUILD xorg-server (build + package)",
     "# source top dir \"xorg-server-21.1.14\" is stripped by the builder — paths below are flat",
     "",
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
     "meson setup \".\" build \\",
     "--prefix=/usr \\",
     "--sysconfdir=/etc \\",
@@ -34,12 +35,18 @@ steps = [
     "-Dudev=true \\",
     "-Dsuid_wrapper=true \\",
     "-Dxkb_dir=/usr/share/X11/xkb \\",
-    "-Dxkb_output_dir=/var/lib/xkb",
+    "-Dxkb_output_dir=/var/lib/xkb \\",
+    "-Ddefault_font_path=/usr/share/X11/fonts \\",
+    "-Dsecure-rpc=false \\",
+    "-Dsha1=libnettle \\",
+    "-Dsystemd_logind=true \\",
+    "-Dudev_kms=true",
     "ninja -C build",
     "",
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
-    "install -Dm644 \".COPYING\" \"$DESTDIR/usr/share/licenses/xorg-server/COPYING\"",
+    
+    "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/xorg-server/COPYING\"",
     "install -dm755 \"$DESTDIR/var/lib/xkb\"",
 ]
 

@@ -1,0 +1,27 @@
+[package]
+name = "abseil-cpp"
+version = "20240116.1"
+release = 1
+desc = "Abseil Common Libraries (C++)"
+license = "Apache-2.0"
+depends = []
+build_depends = []
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/absl.tgz", sha256 = "3c743204df78366ad2eaf236d6631d83f6bc928d1705dd0000b872e53b73dc6a" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DABSL_ENABLE_TESTING=OFF -DABSL_INSTALL_ON=ON -DBUILD_SHARED_LIBS=ON",
+    "cmake --build build -j",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

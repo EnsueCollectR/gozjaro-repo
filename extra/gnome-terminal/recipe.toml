@@ -16,17 +16,10 @@ patches = []
 [build]
 system = "raw"
 steps = [
-    "meson setup \\",
-    "build . \\",
-    "--prefix=/usr \\",
-    "--sysconfdir=/etc \\",
-    "--buildtype=release \\",
+    "meson setup build . --prefix=/usr --sysconfdir=/etc --buildtype=release",
     "ninja -C build",
-    "",
-    "",
-    "DESTDIR=\"$DESTDIR\" ninja -C build install",
+    "DESTDIR=$DESTDIR ninja -C build install",
 ]
-
 [install]
 post = []
 files = "auto"

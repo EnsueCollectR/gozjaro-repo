@@ -1,0 +1,28 @@
+[package]
+name = "pulseaudio"
+version = "16.1"
+release = 1
+desc = "PulseAudio: client library (libpulse) for gvc / audio"
+license = "MIT"
+depends = ["glib2"]
+build_depends = ["meson", "ninja", "glib2", "pkgconf"]
+
+[source]
+urls = [
+    { url = "https://www.freedesktop.org/software/pulseaudio/releases/pulseaudio-16.1.tar.xz", sha256 = "8eef32ce91d47979f95fd9a935e738cd7eb7463430dabc72863251751e504ae4" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "meson setup build . --prefix=/usr --libdir=lib --buildtype=release -Ddatabase=simple -Ddoxygen=false -Dman=false -Dtests=false -Dgcov=false",
+    "ninja -C build",
+    "",
+    "DESTDIR=\"$DESTDIR\" ninja -C build install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

@@ -1,7 +1,7 @@
 [package]
 name = "grub"
 version = "2.14"
-release = 3
+release = 4
 arch = "x86_64"
 desc = "GRUB 2.14 bootloader userland: grub-mkconfig / grub-install / grub-mkrescue + x86_64-efi platform modules. Provides the grub-mkconfig tool so the gozpak install-side hook (grub-mkconfig) can regenerate the boot entry after kernel installs. i386-pc MBR stays at its natural 0x7C00 link base; the i386-pc kernel image is pinned to an exact 0x9000 entry via a scoped kernel_exec_LDFLAGS append (r2 global TARGET_IMG_LDFLAGS pin also dragged the MBR to 0x9000, breaking legacy BIOS disk boot).
 license = "GPL-3.0-or-later"
@@ -11,7 +11,17 @@ depends = ["glib2", "zlib"]
 urls = [
     { url = "https://ftp.gnu.org/gnu/grub/grub-2.14.tar.xz", sha256 = "bc8d3c73535b8838d8c8e2654d73edc4e6ae8c8acdb45d5df5dc9a1547446d43" },
 ]
-patches = []
+patches = ["patches/grub-biosboot-guid.patch", "patches/grub-i386pc-core-partmap.patch"]
+# r4: two in-tree fixes for legacy i386-pc GPT/MBR disk boot: (1) restore the
+# standard BIOS Boot GPT GUID constant, (2) link partmap gpt/msdos into the
+# i386-pc embedded core (without it the core cannot find the module dir on
+# GPT disks at boot; prefix search only sees the whole-disk device)
+# Upstream 2.14 ships a joke-corrupted BIOS Boot GPT GUID constant
+# (bytes spell "Hax! I do not Need EFI"); GRUB can then never detect
+# a standard 21686147-0451-4a44-b6e9-5744d3822f8e BIOS Boot partition,
+# grub-install falls back to fragile LBA8 embed and refuses cross-disk
+# installs on large GPT disks. This patch restores the canonical GUID.
+
 
 [build]
 system = "raw"

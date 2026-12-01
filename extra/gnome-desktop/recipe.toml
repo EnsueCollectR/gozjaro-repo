@@ -5,7 +5,7 @@ release = 1
 desc = "Library with common API for various GNOME modules"
 license = "GPL-2.0-or-later"
 depends = ["glib2", "gtk4", "gsettings-desktop-schemas", "iso-codes", "xkeyboard-config", "libxkbcommon"]
-build_depends = ["meson", "ninja", "gobject-introspection"]
+build_depends = ["meson", "ninja", "glib2", "gtk3", "gobject-introspection"]
 
 [source]
 urls = [
@@ -24,8 +24,8 @@ steps = [
     "--buildtype=release \\",
     "-Ddebug_tools=false \\",
     "-Dgtk_doc=false \\",
-    "-Dintrospection=enabled \\",
-    "-Dsystemd=enabled \\",
+    "-Dintrospection=true \\",
+    "-Dsystemd=enabled -Dlegacy_library=true -Dbuild_gtk4=true \\",
     "-Dudev=enabled \\",
     "-Ddesktop_docs=false",
     "ninja -C build",

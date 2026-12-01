@@ -28,12 +28,12 @@ steps = [
     "-Djpeg=enabled \\",
     "-Dpng=enabled \\",
     "-Dtiff=disabled \\",
-    "-Dintrospection=enabled",
+    "-Dintrospection=auto",
     "ninja -C build",
     "",
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
-    "install -Dm644 \".COPYING\" \"$DESTDIR/usr/share/licenses/gdk-pixbuf2/COPYING\"",
+    "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/gdk-pixbuf2/COPYING\"",
 ]
 
 [install]

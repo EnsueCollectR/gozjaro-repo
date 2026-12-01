@@ -22,7 +22,6 @@ steps = [
     "meson setup \".\" build \\",
     "--prefix=/usr \\",
     "--buildtype=release \\",
-    "-Dxwayland_eglstream=false \\",
     "-Dsha1=libgcrypt \\",
     "-Dipv6=true",
     "ninja -C build",

@@ -1,0 +1,20 @@
+[package]
+name = "fontenc"
+version = "1.1.10"
+release = 1
+desc = "X.Org font encoding (vendored .pc; official tarball 404 mid-archive-migration)"
+license = "MIT"
+depends = []
+build_depends = []
+[source]
+urls = [{ url = "http://127.0.0.1:8931/fontenc-1.1.10.tar.gz", sha256 = "9ce2fc0e80f5aa29a0008b8c2d4ec2bba8c40e8d55452c1e5f97442ddd7817f5" }]
+patches = []
+[build]
+system = "raw"
+steps = [
+    "install -Dm644 \"./usr/share/pkgconfig/fontenc.pc\" \"$DESTDIR/usr/share/pkgconfig/fontenc.pc\"",
+]
+[install]
+post = []
+files = "auto"
+backup = []

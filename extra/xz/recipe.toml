@@ -1,0 +1,13 @@
+schema-version = "0.1"
+[pkg] name = "xz" version = "5.4.7" release = "1" summary = "LZMA compression lib + tools"
+license = "public-domain or GPL-2.0-or-later" description = "XZ Utils (liblzma). Build-time dep; no runtime deps."
+section = "sysutils" homepage = "https://tukaani.org/xz/"
+[deps] build = [] runtime = ["glibc"]
+[source] url = "https://github.com/tukaani-project/xz/releases/download/v5.4.7/xz-5.4.7.tar.gz"
+sha256 = "03802125dd452cbcbabbab8a7a34570d876aec0a02b1ac490407048632d0e5"
+build-system = "autotools"
+[build]
+env = { CC="gcc", CFLAGS="-O2 -g -fno-plt", LDFLAGS="-Wl,--enable-new-dtags" }
+configure-args = [ "--disable-asm", "--disable-lzma-lrmi" ]
+make-target = "install"
+files = [ "*/liblzma.so*", "*/liblzma.a", "*/liblzma.la", "*/include/lzma.h", "*/include/lzma/*.h", "*/bin/xz", "*/bin/unxz", "*/bin/xzdec" ]

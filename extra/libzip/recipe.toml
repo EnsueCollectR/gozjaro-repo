@@ -1,0 +1,28 @@
+[package]
+name = "libzip"
+version = "1.12.1"
+release = 1
+desc = "Library for reading, creating, and modifying zip archives"
+license = "BSD-2-Clause"
+depends = ["zlib"]
+build_depends = ["zlib", "cmake", "pkgconf"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/libzip.tar.gz", sha256 = "c5a7b382dc8cf0b3478efc3577c05345070538c290c92c788a3a28b8c2ba8f96" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DBUILD_TOOLS=OFF -DBUILD_GTEST=OFF -DBUILD_REGRESS=OFF -DENABLE_AES=OFF -DENABLE_ZSTD=OFF",
+    "cmake --build build",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

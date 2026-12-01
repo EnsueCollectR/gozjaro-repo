@@ -1,0 +1,27 @@
+[package]
+name = "colord"
+version = "1.4.8"
+release = 1
+desc = "colord - system color management daemon + libcolord (mutter dep)"
+license = "GPL-2.0-or-later"
+depends = ["glib", "lcms2", "sqlite", "gusb", "gudev", "polkit"]
+build_depends = []
+
+[source]
+urls = [
+    { url = "https://github.com/hughsie/colord/archive/refs/tags/1.4.8.tar.gz", sha256 = "4f707604f1d8c3e9d9191bc4499605ebcf03b2e4f45a246a78cbd381333879b7" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "meson setup . build -Dprefix=/usr -Dlibdir=lib -Ddaemon=true -Dsystemd=false -Ddocs=false -Dman=false -Dintrospection=false -Dlibcolordcompat=true",
+    "ninja -C build",
+    "DESTDIR=\"$DESTDIR\" ninja -C build install"
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

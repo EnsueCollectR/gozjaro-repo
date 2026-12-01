@@ -1,0 +1,36 @@
+[package]
+name = "duktape"
+version = "2.7.0"
+release = 1
+desc = "Duktape - embeddable JS engine (polkit JS-rules dep)"
+license = "MIT"
+depends = []
+build_depends = []
+
+[source]
+urls = [
+    { url = "https://duktape.org/duktape-2.7.0.tar.xz", sha256 = "90f8d2fa8b5567c6899830ddef2c03f3c27960b11aca222fa17aa7ac613c2890" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "# amalgamated single-file source -> shared lib + headers + pc",
+    "mkdir -p \"$DESTDIR/usr/lib\" \"$DESTDIR/usr/include\" \"$DESTDIR/usr/lib/pkgconfig\"",
+    "cc -O2 -fPIC -shared src/duktape.c -lm -o \"$DESTDIR/usr/lib/libduktape.so\"",
+    "cp src/duktape.h src/duk_config.h \"$DESTDIR/usr/include/\"",
+    "echo \"prefix=/usr\" > \"$DESTDIR/usr/lib/pkgconfig/duktape.pc\"",
+    "echo \"libdir=%%{prefix}/lib\" >> \"$DESTDIR/usr/lib/pkgconfig/duktape.pc\"",
+    "echo \"includedir=%%{prefix}/include\" >> \"$DESTDIR/usr/lib/pkgconfig/duktape.pc\"",
+    "echo \"Name: duktape\" >> \"$DESTDIR/usr/lib/pkgconfig/duktape.pc\"",
+    "echo \"Description: embeddable JS engine\" >> \"$DESTDIR/usr/lib/pkgconfig/duktape.pc\"",
+    "echo \"Version: 2.7.0\" >> \"$DESTDIR/usr/lib/pkgconfig/duktape.pc\"",
+    "echo \"Cflags: -I%%{includedir}\" >> \"$DESTDIR/usr/lib/pkgconfig/duktape.pc\"",
+    "echo \"Libs: -L%%{libdir} -lduktape\" >> \"$DESTDIR/usr/lib/pkgconfig/duktape.pc\""
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

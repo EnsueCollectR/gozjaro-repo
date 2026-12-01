@@ -1,0 +1,34 @@
+[package]
+name = "libsndfile"
+version = "1.2.2"
+release = 1
+desc = "libsndfile: audio file format library (WAV/OGG/FLAC...)"
+license = "LGPL-3.0"
+depends = []
+build_depends = ["autoconf", "pkgconf"]
+
+[source]
+urls = [
+    { url = "https://github.com/erikd/libsndfile/archive/refs/tags/1.2.2.tar.gz", sha256 = "ffe12ef8add3eaca876f04087734e6e8e029350082f3251f565fa9da55b52121" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "autoreconf -fi || true",
+    "CFLAGS=\"-std=gnu17 -g -O2\" ./configure --prefix=/usr --libdir=/usr/lib --disable-cxx",
+    "make src/libsndfile.la -j$(nproc)",
+    "make sndfile.pc || true",
+    "install -d \"$DESTDIR\"/usr/lib \"$DESTDIR\"/usr/include \"$DESTDIR\"/usr/lib/pkgconfig",
+    "install -m 755 src/.libs/libsndfile.so.1* \"$DESTDIR\"/usr/lib/",
+    "ln -sf libsndfile.so.1 \"$DESTDIR\"/usr/lib/libsndfile.so",
+    "cp -a include/sndfile.h \"$DESTDIR\"/usr/include/",
+    "cp -a sndfile.pc \"$DESTDIR\"/usr/lib/pkgconfig/",
+    "",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

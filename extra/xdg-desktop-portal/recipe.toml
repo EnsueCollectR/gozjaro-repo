@@ -23,7 +23,6 @@ steps = [
     "--prefix=/usr \\",
     "--buildtype=release \\",
     "-Ddocbook-docs=disabled \\",
-    "-Dbuild-man-pages=disabled",
     "ninja -C build",
     "",
     "",

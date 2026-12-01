@@ -1,0 +1,28 @@
+[package]
+name = "libdisplay-info"
+version = "0.5.0"
+release = 1
+desc = "EDID and DisplayID library (libdisplay-info)"
+license = "MIT"
+depends = []
+build_depends = ["meson", "ninja", "pkgconf", "hwdata"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/libdisplay-info-0.5.0.tar.gz", sha256 = "4b4d8b5a4ceb2352e465b0ced47afe9b0cda6e447899d65b3f60652c516ae6be" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "meson setup . build --prefix=/usr --libdir=lib --buildtype=release",
+    "ninja -C build",
+    "DESTDIR=$DESTDIR ninja -C build install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

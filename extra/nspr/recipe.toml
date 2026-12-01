@@ -1,0 +1,28 @@
+[package]
+name = "nspr"
+version = "4.38"
+release = 1
+desc = "NSPR - Mozilla Network Services Portable Runtime (nss/e-d-s dep)"
+license = "MPL-2.0"
+depends = []
+build_depends = []
+
+[source]
+urls = [
+    { url = "https://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v4.38/src/nspr-4.38.tar.gz", sha256 = "72ee73ffcc6ef5e706965f855ecf470ec3986c3e188e12a8a8006e76f6b31a6f" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cd nspr",
+    "./configure --prefix=/usr --libdir=/usr/lib --enable-64bit",
+    "make",
+    "DESTDIR=\"$DESTDIR\" make install"
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

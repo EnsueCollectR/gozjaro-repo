@@ -1,6 +1,6 @@
 [package]
 name = "wayland-protocols"
-version = "1.38"
+version = "1.50"
 release = 1
 desc = "Wayland protocols that add functionality not available in the core protocol"
 license = "MIT"
@@ -9,25 +9,17 @@ build_depends = ["meson", "ninja", "wayland"]
 
 [source]
 urls = [
-    { url = "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.38/downloads/wayland-protocols-1.38.tar.xz", sha256 = "ff17292c05159d2b20ce6cacfe42d7e31a28198fa1429a769b03af7c38581dbe" },
+    { url = "http://127.0.0.1:8932/wayland-protocols-1.50.tar.gz", sha256 = "6f22507bc57409f7676a84270d9f8004057ca11ac9db05febf79e7b5bcebc532" },
 ]
 patches = []
 
 [build]
 system = "raw"
 steps = [
-    "# converted from gozjaro-pkgs PKGBUILD wayland-protocols (build + package)",
-    "# source top dir \"wayland-protocols-1.38\" is stripped by the builder — paths below are flat",
-    "",
-    "meson setup \".\" build \\",
-    "--prefix=/usr \\",
-    "--buildtype=release \\",
-    "-Dtests=false",
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "meson setup . build --prefix=/usr --buildtype=release -Dtests=false",
     "ninja -C build",
-    "",
-    "",
-    "DESTDIR=\"$DESTDIR\" ninja -C build install",
-    "install -Dm644 \".COPYING\" \"$DESTDIR/usr/share/licenses/wayland-protocols/COPYING\"",
+    "DESTDIR=$DESTDIR ninja -C build install",
 ]
 
 [install]

@@ -1,0 +1,29 @@
+[package]
+name = "libndp"
+version = "0.1"
+release = 1
+desc = "libndp: Neighbor Discovery Protocol library"
+license = "LGPL-2.1"
+depends = ["glibc"]
+build_depends = ["gcc", "make", "autoconf", "automake"]
+
+[source]
+urls = [
+    { url = "https://github.com/jpirko/libndp/archive/refs/heads/master.tar.gz", sha256 = "9c7896f769257ab4b5e444288ff1c1c4de12ac7ee0fdd61493bd43701fced17e" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "touch ChangeLog NEWS",
+    "autoreconf -fi",
+    "./configure --prefix=/usr --libdir=/usr/lib --disable-manpages",
+    "make",
+    "",
+    "DESTDIR=$DESTDIR make install",
+]
+[install]
+post = []
+files = "auto"
+backup = []

@@ -5,6 +5,7 @@ release = 1
 desc = "Protocol definitions and daemon for D-Bus at-spi"
 license = "LGPL-2.1-or-later"
 depends = ["glib2", "dbus", "libxi"]
+provides = ["atk", "atk-bridge"]
 build_depends = ["meson", "ninja", "glib2", "gobject-introspection"]
 
 [source]

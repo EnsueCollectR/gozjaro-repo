@@ -22,7 +22,6 @@ steps = [
     "meson setup \".\" build \\",
     "--prefix=/usr \\",
     "--buildtype=release \\",
-    "-Dgtk_doc=disabled \\",
     "-Dintrospection=enabled \\",
     "-Dtests=disabled \\",
     "-Dexamples=disabled \\",

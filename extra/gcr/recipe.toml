@@ -1,30 +1,24 @@
 [package]
 name = "gcr"
-version = "3.41.0"
+version = "4.2.0"
 release = 1
-desc = "GNOME Crypto Library"
-license = "LGPL-2.1-or-later"
-depends = ["glib2", "json-glib", "libsecret", "p11-kit"]
-build_depends = ["meson", "ninja", "gobject-introspection"]
+desc = "GNOME Certificate Repository (GCR): certificate/credential crypto libs"
+license = "LGPL-3.0-or-later"
+depends = ["glib2", "gnutls", "openssl"]
+build_depends = ["meson", "ninja", "glib2", "gnutls", "openssl", "pkgconf"]
 
 [source]
 urls = [
-    { url = "https://github.com/GNOME/gcr/archive/refs/tags/3.41.0.tar.gz" , sha256 = "092d933491e19eedfd39022a70ea7d849b8ff9b298d77885cee3690752eca22e"},
+    { url = "https://download.gnome.org/sources/gcr/4.2/gcr-4.2.0.tar.xz", sha256 = "e15e31329e0171229d552d25563f176c5b6179795bf91fae2b141f69a9b7c480" },
 ]
 patches = []
 
 [build]
 system = "raw"
 steps = [
-    "meson setup \\",
-    "build . \\",
-    "--prefix=/usr \\",
-    "--sysconfdir=/etc \\",
-    "--buildtype=release \\",
-    "-Dtests=false \\",
-    "-Dman=false",
+    "rm -rf docs; mkdir docs; : > docs/meson.build",
+    "meson setup build . --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --buildtype=release -Dvapi=false",
     "ninja -C build",
-    "",
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
 ]

@@ -1,0 +1,34 @@
+[package]
+name = "nss"
+version = "3.99"
+release = 1
+desc = "NSS - Mozilla Network Security Services (e-d-s crypto dep; system-nspr build)"
+license = "MPL-2.0"
+depends = ["nspr"]
+build_depends = ["nspr"]
+
+[source]
+urls = [
+    { url = "https://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_99_RTM/src/nss-3.99.tar.gz", sha256 = "5cd5c2c8406a376686e6fa4b9c2de38aa280bea07bf927c0d521ba07c88b09bd" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cd nss",
+    "sed -i \"s/^    char\\* c;$/    const char* c;/\" lib/freebl/genload.c",
+    "./build.sh --with-nspr=/usr/include/nspr:/usr/lib --opt --disable-tests",
+    "cd ..",
+    "mkdir -p \"$DESTDIR/usr/lib\" \"$DESTDIR/usr/include/nss3\" \"$DESTDIR/usr/lib/pkgconfig\"",
+    "cp -a $(find dist -name \"*.so\" | tr \"\\n\" \" \") \"$DESTDIR/usr/lib/\" 2>/dev/null || true",
+    "cp -a dist/public/nss/. \"$DESTDIR/usr/include/nss3/\" 2>/dev/null || true",
+    "cp -a $(find dist -name \"*.pc\" | tr \"\\n\" \" \") \"$DESTDIR/usr/lib/pkgconfig/\" 2>/dev/null || true",
+    "echo NSSLIBS=$(find dist -name \"*.so\" | grep -vE \"\\.so\\.[0-9]\" | xargs -r basename | tr \"\\n\" \" \")",
+    "echo NSSHDRS=$(ls dist/public/nss/*.h 2>/dev/null | wc -l) nss.h:$(ls dist/public/nss/nss.h 2>/dev/null | wc -l) smime.h:$(ls dist/public/nss/smime.h 2>/dev/null|wc -l)"
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

@@ -4,7 +4,7 @@ version = "1.50.0"
 release = 1
 desc = "Network connection manager and user applications"
 license = "GPL-2.0-or-later"
-depends = ["libnl", "openssl", "curl", "wpa-supplicant"]
+depends = ["libnl", "openssl", "curl"]
 build_depends = ["meson", "ninja", "gobject-introspection", "vala"]
 
 [source]
@@ -30,14 +30,13 @@ steps = [
     "-Dpppd=/usr/bin/pppd \\",
     "-Dmodem_manager=false \\",
     "-Dovs=false \\",
-    "-Dnmtui=true \\",
+    "-Dnmtui=false \\",
     "-Dnm_cloud_setup=false \\",
     "-Dbluez5_dun=false \\",
     "-Debpf=false \\",
-    "-Dpolkit=false \\",
-    "-Daudit=false \\",
-    "-Dwifi_backend=wpa_supplicant \\",
-    "-Dcrypto=openssl \\",
+    "-Dpolkit=false -Dlibaudit=no \\",
+    "-Dconfig_wifi_backend_default=default \\",
+    "-Dcrypto=gnutls \\",
     "-Ddocs=false \\",
     "-Dtests=no \\",
     "-Dfirewalld_zone=false",
@@ -45,7 +44,7 @@ steps = [
     "",
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
-    "install -Dm644 \".COPYING\" \"$DESTDIR/usr/share/licenses/networkmanager/COPYING\"",
+    "if [ -f COPYING ]; then install -Dm644 COPYING \"$DESTDIR\"/usr/share/licenses/networkmanager/COPYING; fi",
 ]
 
 [install]

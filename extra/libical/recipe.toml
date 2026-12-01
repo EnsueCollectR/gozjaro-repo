@@ -1,0 +1,27 @@
+[package]
+name = "libical"
+version = "3.0.18"
+release = 1
+desc = "iCalendar implementation with glib bindings (libical-glib)"
+license = "LGPL-2.1-or-later"
+depends = ["glib", "libxml2"]
+build_depends = []
+
+[source]
+urls = [
+    { url = "https://github.com/libical/libical/releases/download/v3.0.18/libical-3.0.18.tar.gz", sha256 = "72b7dc1a5937533aee5a2baefc990983b66b141dd80d43b51f80aced4aae219c" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DICAL_GLIB=ON -DWITH_CXX_BINDINGS=OFF -DICAL_BUILD_DOCS=OFF -DLIBICAL_BUILD_TESTING=OFF -DGOBJECT_INTROSPECTION=OFF -DUSE_BUILTIN_TZDATA=OFF",
+    "cmake --build build",
+    "DESTDIR=\"$DESTDIR\" cmake --install build"
+]
+
+[install]
+post = ["ldconfig"]
+files = "auto"
+backup = []

@@ -1,0 +1,23 @@
+[package]
+name = "glaze"
+version = "7.2.0"
+release = 1
+desc = "glaze - single-header JSON (C++) - CMake pkg for find_package"
+license = "MIT"
+depends = []
+build_depends = []
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/glaze.tar.gz", sha256 = "17dba19ae63ae48f94994f00d49d5cb3c8f1306db1046c534c4828662490b7d4" },
+]
+patches = []
+[build]
+system = "raw"
+steps = [
+    "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTS=OFF",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+[install]
+post = []
+files = "auto"
+backup = []

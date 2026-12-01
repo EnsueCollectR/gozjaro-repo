@@ -19,7 +19,7 @@ steps = [
     "# converted from gozjaro-pkgs PKGBUILD libepoxy (build + package)",
     "# source top dir \"1.5.10\" is stripped by the builder — paths below are flat",
     "",
-    "meson setup \"libepoxy-1.5.10\" build \\",
+    "meson setup . build \\",
     "--prefix=/usr \\",
     "--buildtype=release \\",
     "-Ddocs=false \\",

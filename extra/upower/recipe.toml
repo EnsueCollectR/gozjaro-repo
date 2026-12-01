@@ -27,7 +27,6 @@ steps = [
     "-Dman=false \\",
     "-Dintrospection=enabled \\",
     "-Didevice=disabled \\",
-    "-Dios=disabled",
     "ninja -C build",
     "",
     "",

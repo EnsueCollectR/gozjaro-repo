@@ -1,0 +1,27 @@
+[package]
+name = "hwdata"
+version = "0.413"
+release = 1
+desc = "Hardware identification data (pci.ids, usb.ids, pnp.ids) + pkg-config"
+license = "GPL-2.0-or-later"
+depends = []
+build_depends = ["make"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/hwdata.tar.gz", sha256 = "2541283e94d5054ea869ee717eef6d33277bdbc968fc5968571ebb1a5ecf31a7" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "./configure --prefix=/usr --datadir=/usr/share",
+    "make",
+    "DESTDIR=$DESTDIR make install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

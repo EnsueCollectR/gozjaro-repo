@@ -107,6 +107,19 @@ if [[ ! -e "$merged/usr/bin/gozpak" ]]; then
     rm -rf -- "$tmpx"
 fi
 
+# Multi-lib layout: meson-built extra packages default to /usr/lib64, but the
+# LFS base tree (and the runtime default ld path) use /usr/lib. Declare both
+# in the merged tree and refresh the ld.so cache so runtime tools that link
+# against g-i / wayland / atk libs (g-ir-compiler, gjs, ...) find them in
+# /usr/lib64. Idempotent; ~1s.
+mkdir -p "$merged/etc/ld.so.conf.d"
+cat > "$merged/etc/ld.so.conf.d/gozjaro.conf" <<'GOZCONF'
+/usr/lib
+/usr/lib64
+/usr/local/lib
+GOZCONF
+chroot "$merged" /usr/sbin/ldconfig 2>/dev/null || chroot "$merged" /sbin/ldconfig 2>/dev/null || true
+
 build_path=/usr/bin:/usr/sbin
 extra_env=()
 if [[ -e "$merged/usr/bin/ccache" ]]; then

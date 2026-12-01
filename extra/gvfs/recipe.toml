@@ -16,26 +16,10 @@ patches = []
 [build]
 system = "raw"
 steps = [
-    "# keep http/archive/cdda/sftp/admin; drop backends needing optional libs we don't ship",
-    "meson setup \\",
-    "build . \\",
-    "--prefix=/usr \\",
-    "--sysconfdir=/etc \\",
-    "--buildtype=release \\",
-    "-Dafc=false \\",
-    "-Dafp=false \\",
-    "-Dgphoto2=false \\",
-    "-Dmtp=false \\",
-    "-Ddnssd=false \\",
-    "-Dgoogle=false \\",
-    "-Dnfs=false \\",
-    "-Dsmb=false \\",
+    "meson setup build . --prefix=/usr --sysconfdir=/etc --buildtype=release -Dafc=false -Dafp=false -Dgphoto2=false -Dmtp=false -Ddnssd=false -Dgoogle=false -Dnfs=false -Dsmb=false",
     "ninja -C build",
-    "",
-    "",
-    "DESTDIR=$DESTDIR ninja -C build install",
+    "DESTDIR=\"$DESTDIR\" ninja -C build install"
 ]
-
 [install]
 post = []
 files = "auto"

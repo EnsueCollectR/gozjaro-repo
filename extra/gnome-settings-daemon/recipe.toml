@@ -17,17 +17,10 @@ patches = []
 system = "raw"
 steps = [
     "# optional modules (libcanberra/gstreamer) auto-disable when their libs are absent",
-    "meson setup \\",
-    "build . \\",
-    "--prefix=/usr \\",
-    "--sysconfdir=/etc \\",
-    "--buildtype=release \\",
+    "meson setup build . --prefix=/usr --sysconfdir=/etc --buildtype=release",
     "ninja -C build",
-    "",
-    "",
-    "DESTDIR=\"$DESTDIR\" ninja -C build install",
+    "DESTDIR=$DESTDIR ninja -C build install",
 ]
-
 [install]
 post = []
 files = "auto"

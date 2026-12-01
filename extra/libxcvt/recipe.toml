@@ -1,0 +1,25 @@
+[package]
+name = "libxcvt"
+version = "0.1.3"
+release = 1
+desc = "VESA CVT standard timing modeline library (libxcvt)"
+license = "MIT"
+depends = []
+build_depends = ["meson", "ninja"]
+
+[source]
+urls = [{ url = "http://127.0.0.1:8931/libxcvt-0.1.3.tar.gz", sha256 = "ef19ad2c7c60996ff8a54be2f8e9c56cce7b097117d5a6fae6e7d148f40eee0b" }]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "meson setup build --prefix=/usr --sysconfdir=/etc --localstatedir=/var --buildtype=release",
+    "ninja -C build",
+    "DESTDIR=$DESTDIR ninja -C build install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

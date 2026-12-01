@@ -1,0 +1,28 @@
+[package]
+name = "hyprgraphics"
+version = "7bc2973"
+release = 1
+desc = "OpenGL/GLES graphics helpers for Hyprland"
+license = "MIT"
+depends = ["hyprutils", "glslang"]
+build_depends = ["cmake", "hyprutils", "glslang", "pixman"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/hyprgraphics-7bc2973.tar.gz", sha256 = "953d52e6bd9e6d5bd2d0f27d9701c1077d8f3048c15836904d7a4bdb3ca20ca6" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DGLES_VERSION=GLES3",
+    "cmake --build build -j$(nproc)",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

@@ -1,0 +1,30 @@
+[package]
+name = "glslang"
+version = "14.3.0"
+release = 1
+desc = "Khronos OpenGLSL/HLSL compiler + glslangValidator (mesa dep)"
+license = "MIT"
+depends = []
+build_depends = ["cmake"]
+
+[source]
+urls = [
+    { url = "https://github.com/KhronosGroup/glslang/archive/refs/tags/14.3.0.tar.gz", sha256 = "be6339048e20280938d9cb399fcdd06e04f8654d43e170e8cce5a56c9a754284" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "# glslang core + glslangValidator; BUILD_EXTERNAL=OFF (git tarball lacks submodules; core SPIR-V codegen is self-contained)",
+    "# gcc16/C++17: old SPIRV headers use uint32_t without <cstdint> -> inject it",
+    "sed -i \"1i #include <cstdint>\" SPIRV/SpvBuilder.h SPIRV/SpvTools.h 2>/dev/null; true",
+    "cmake -B build -G Ninja . -DCMAKE_BUILD_TYPE=release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DBUILD_EXTERNAL=OFF -DENABLE_OPT=OFF -DGLSLANG_TESTS=OFF",
+    "cmake --build build",
+    "DESTDIR=\"$DESTDIR\" cmake --install build"
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

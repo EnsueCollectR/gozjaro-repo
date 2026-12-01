@@ -1,41 +1,23 @@
 [package]
 name = "gtk3"
-version = "3.24.52"
+version = "3.24.43"
 release = 1
-desc = "GObject-based multi-platform GUI toolkit (v3)"
+desc = "GTK+ 3: X11/wayland toolkit library"
 license = "LGPL-2.1-or-later"
-depends = ["gdk-pixbuf2", "cairo", "pango", "at-spi2-core", "libxrandr", "libxi", "libxcursor", "libxrender", "glib2"]
-build_depends = ["meson", "ninja", "gobject-introspection", "wayland", "wayland-protocols", "libxkbcommon"]
+depends = ["glib2", "pango", "cairo", "gdk-pixbuf", "atk", "libx11", "libxext", "libxfixes", "libxi", "libxrandr", "libxinerama", "libxrender", "libxkbcommon", "libepoxy", "fribidi", "harfbuzz", "wayland"]
+build_depends = ["meson", "ninja", "glib2", "pkgconf", "gobject-introspection"]
 
 [source]
-git = "git+https://gitlab.gnome.org/GNOME/gtk.git#3.24.52"
+urls = [
+    { url = "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz", sha256 = "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7" },
+]
 patches = []
 
 [build]
 system = "raw"
 steps = [
-    "# converted from gozjaro-pkgs PKGBUILD gtk3 (build + package)",
-    "",
-    "meson setup gtk build \\",
-    "--prefix=/usr \\",
-    "--sysconfdir=/etc \\",
-    "--buildtype=release \\",
-    "-Ddemos=false \\",
-    "-Dexamples=false \\",
-    "-Dtests=false \\",
-    "-Dinstalled_tests=false \\",
-    "-Dgtk_doc=false \\",
-    "-Dintrospection=true \\",
-    "-Dwayland_backend=true \\",
-    "-Dx11_backend=true \\",
-    "-Dbroadway_backend=false \\",
-    "-Dprint_backends=file \\",
-    "-Dcolord=disabled \\",
-    "-Dcloudproviders=disabled \\",
-    "-Dtracker3=disabled \\",
-    "-Dman=false",
+    "meson setup build . --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release -Dgtk_doc=false -Dman=false -Dintrospection=true -Dexamples=false -Ddemos=false -Dtests=false -Dinstalled_tests=false -Dbroadway_backend=false -Dwayland_backend=false",
     "ninja -C build",
-    "",
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
 ]

@@ -5,7 +5,7 @@ release = 1
 desc = "The GNOME Session Handler"
 license = "GPL-2.0-or-later"
 depends = ["gnome-shell", "dbus", "glib2"]
-build_depends = ["meson", "ninja", "glib2"]
+build_depends = ["meson", "ninja", "glib2", "gtk3", "gnome-desktop", "libx11", "xtrans", "libice", "libsm"]
 
 [source]
 urls = [
@@ -23,8 +23,7 @@ steps = [
     "--prefix=/usr \\",
     "--sysconfdir=/etc \\",
     "--buildtype=release \\",
-    "-Dsystemd=true \\",
-    "-Delogind=false \\",
+    "-Dman=false \\",
     "-Ddocbook=false",
     "ninja -C build",
     "",

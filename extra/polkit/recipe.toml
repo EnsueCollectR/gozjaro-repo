@@ -1,36 +1,24 @@
 [package]
 name = "polkit"
-version = "124"
+version = "0.124"
 release = 1
-desc = "Application development toolkit for controlling system-wide privileges"
-license = "GPL-2.0-or-later"
-depends = ["glib2", "dbus", "libxslt", "expat"]
-build_depends = ["meson", "ninja", "gobject-introspection"]
+desc = "polkit - policy-based local authorization (daemon + polkit-1 + polkit-gobject-1)"
+license = "MIT"
+depends = ["glib2", "dbus"]
+build_depends = []
 
 [source]
 urls = [
-    { url = "https://gitlab.freedesktop.org/polkit/polkit/-/archive/124/polkit-124.tar.gz", sha256 = "72457d96a0538fd03a3ca96a6bf9b7faf82184d4d67c793eb759168e4fd49e20" },
+    { url = "https://gitlab.freedesktop.org/polkit/polkit/-/archive/124/polkit-124.tar.bz2", sha256 = "a4693bb00a8eaa6fbf766b9771dd9e1e11343678dee7e14539b9d6a808f00166" },
 ]
 patches = []
 
 [build]
 system = "raw"
 steps = [
-    "# converted from gozjaro-pkgs PKGBUILD polkit (build + package)",
-    "",
-    "meson setup polkit build \\",
-    "--prefix=/usr \\",
-    "--sysconfdir=/etc \\",
-    "--buildtype=release \\",
-    "-Dauthentication_agent_helper_required=false \\",
-    "-Dman=false \\",
-    "-Dsession_tracking=logind \\",
-    "-Djs_engine=mozjs \\",
-    "-Dtests=false",
+    "meson setup . build -Dprefix=/usr -Dlibdir=lib -Dauthfw=shadow -Dsession_tracking=libsystemd-login -Dintrospection=true -Dexamples=false -Dman=false",
     "ninja -C build",
-    "",
-    "",
-    "DESTDIR=\"$DESTDIR\" ninja -C build install",
+    "DESTDIR=\"$DESTDIR\" ninja -C build install"
 ]
 
 [install]

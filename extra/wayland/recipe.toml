@@ -28,7 +28,7 @@ steps = [
     "",
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
-    "install -Dm644 \".COPYING\" \"$DESTDIR/usr/share/licenses/wayland/COPYING\"",
+    "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/wayland/COPYING\"",
 ]
 
 [install]

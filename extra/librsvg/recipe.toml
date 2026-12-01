@@ -2,34 +2,26 @@
 name = "librsvg"
 version = "2.59.2"
 release = 1
-desc = "SVG rendering library"
+desc = "SVG rendering library (rsvg) based on cairo/pango/gdk-pixbuf (meson)"
 license = "LGPL-2.1-or-later"
-depends = ["gdk-pixbuf2", "glib2", "cairo", "pango", "harfbuzz"]
-build_depends = ["meson", "ninja", "rust", "cargo", "gobject-introspection"]
+depends = ["cairo", "pango", "gdk-pixbuf", "glib2"]
+build_depends = ["cairo", "pango", "gdk-pixbuf", "glib2", "libxml2", "meson", "ninja", "pkgconf", "rust", "cargo"]
 
 [source]
 urls = [
-    { url = "https://download.gnome.org/sources/librsvg/2.59/librsvg-2.59.2.tar.xz" , sha256 = "ecd293fb0cc338c170171bbc7bcfbea6725d041c95f31385dc935409933e4597"},
+    { url = "https://download.gnome.org/sources/librsvg/2.59/librsvg-2.59.2.tar.xz", sha256 = "ecd293fb0cc338c170171bbc7bcfbea6725d041c95f31385dc935409933e4597" },
 ]
 patches = []
 
 [build]
 system = "raw"
 steps = [
-    "# converted from gozjaro-pkgs PKGBUILD librsvg (build + package)",
-    "# source top dir \"librsvg-2.59.2\" is stripped by the builder — paths below are flat",
-    "",
-    "meson setup \".\" build \\",
-    "--prefix=/usr \\",
-    "--buildtype=release \\",
-    "-Ddocs=disabled \\",
-    "-Dtests=false \\",
-    "-Dintrospection=enabled \\",
-    "-Dvapi=false",
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "command -v cargo-cbuild >/dev/null 2>&1 || { git clone --depth 1 https://github.com/lu-zero/cargo-c /tmp/ccsrc && cargo build --release --manifest-path /tmp/ccsrc/Cargo.toml --bin cargo-cbuild && install /tmp/ccsrc/target/release/cargo-cbuild /usr/local/bin/; }",
+    "export PATH=/usr/local/bin:$PATH",
+    "meson setup . build --prefix=/usr --libdir=lib --buildtype=release -Dtests=false -Dintrospection=disabled -Dvala=disabled -Davif=disabled -Dpixbuf=disabled -Dpixbuf-loader=disabled",
     "ninja -C build",
-    "",
-    "",
-    "DESTDIR=\"$DESTDIR\" ninja -C build install",
+    "DESTDIR=$DESTDIR ninja -C build install",
 ]
 
 [install]

@@ -1,0 +1,27 @@
+[package]
+name = "udis86"
+version = "5336633"
+release = 1
+desc = "Universal crash-reporting for Hyprland"
+license = "MIT"
+depends = []
+build_depends = ["cmake"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/udis86-5336633.tar.gz", sha256 = "873fcf6a41a285ccab39d6122bedbe8d1a97133d2f63ffdcc25a9449ab00fd6f" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_SHARED_LIBS=ON",
+    "cmake --build build -j$(nproc)",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

@@ -1,0 +1,27 @@
+[package]
+name = "libpsl"
+version = "0.23.3"
+release = 1
+desc = "libpsl - Public Suffix List library (libsoup3 cookie dep)"
+license = "MIT"
+depends = []
+build_depends = []
+
+[source]
+urls = [
+    { url = "https://github.com/rockdaboot/libpsl/releases/download/0.23.3/libpsl-0.23.3.tar.gz", sha256 = "93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "./configure --prefix=/usr --libdir=/usr/lib",
+    "make -j4",
+    "DESTDIR=\"$DESTDIR\" make install"
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

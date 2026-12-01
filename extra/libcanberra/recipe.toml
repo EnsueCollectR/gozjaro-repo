@@ -1,0 +1,27 @@
+[package]
+name = "libcanberra"
+version = "0.30"
+release = 1
+desc = "XDG Sound Theme and Name Specifications implementation"
+license = "LGPL-2.1+"
+depends = []
+build_depends = []
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/libcanberra.tar.gz", sha256 = "7c06bff95f48984b2c4e1627f1a1bb8a9c2170db349e05382bd0df6537e60566" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "./configure --prefix=/usr --libdir=/usr/lib",
+    "make -j",
+    "DESTDIR=$DESTDIR make install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

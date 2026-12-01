@@ -23,7 +23,7 @@ steps = [
     "--prefix=/usr \\",
     "--buildtype=release \\",
     "-Dgtk_doc=false \\",
-    "-Dintrospection=disabled \\",
+    "-Dintrospection=enabled \\",
     "-Dfontconfig=enabled \\",
     "-Dfreetype=enabled \\",
     "-Dxft=disabled",
@@ -31,7 +31,7 @@ steps = [
     "",
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
-    "install -Dm644 \".COPYING\" \"$DESTDIR/usr/share/licenses/pango/COPYING\"",
+    "install -Dm644 \"COPYING\" \"$DESTDIR/usr/share/licenses/pango/COPYING\"",
 ]
 
 [install]

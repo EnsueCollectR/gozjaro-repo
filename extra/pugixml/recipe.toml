@@ -1,0 +1,28 @@
+[package]
+name = "pugixml"
+version = "1bcbf83"
+release = 1
+desc = "Lightweight, simple and fast XML parser"
+license = "MIT"
+depends = []
+build_depends = ["cmake"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/pugixml-b6fecd9.tar.gz", sha256 = "24ab4d0a9061984c5602c707a8108ca69ada3ed19750ad710ac65528afa6d249" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_SHARED_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+    "cmake --build build -j$(nproc)",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

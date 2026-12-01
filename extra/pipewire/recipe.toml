@@ -42,7 +42,7 @@ steps = [
     "",
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
-    "install -Dm644 \".LICENSE\" \"$DESTDIR/usr/share/licenses/pipewire/LICENSE\"",
+    "install -Dm644 \"LICENSE\" \"$DESTDIR/usr/share/licenses/pipewire/LICENSE\"",
 ]
 
 [install]

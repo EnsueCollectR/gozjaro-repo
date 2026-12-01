@@ -1,0 +1,27 @@
+[package]
+name = "re2"
+version = "2024-07-01"
+release = 1
+desc = "Regular Expressions for C++ (RE2, Google)"
+license = "BSD-1-Clause"
+depends = []
+build_depends = ["abseil-cpp"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/re2.tar.gz", sha256 = "b767b92cd1e4d2f5eb3fea3401fdc3f45b7541fef59f0f516cc4e3b8f19afbdc" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DRE2_BUILD_TESTING=OFF -DRE2_BUILD_TOOLS=OFF -DCMAKE_BUILD_TYPE=Release",
+    "cmake --build build -j",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

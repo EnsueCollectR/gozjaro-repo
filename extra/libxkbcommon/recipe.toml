@@ -1,34 +1,25 @@
 [package]
 name = "libxkbcommon"
-version = "1.7.0"
+version = "1.13.1"
 release = 1
-desc = "Keymap handling library for toolkits and window systems"
+desc = "Keyboard handling for toolkits (libxkbcommon)"
 license = "MIT"
-depends = ["xkeyboard-config"]
-build_depends = ["meson", "ninja", "bison", "wayland", "wayland-protocols"]
+depends = []
+build_depends = []
 
 [source]
 urls = [
-    { url = "https://xkbcommon.org/download/libxkbcommon-1.7.0.tar.xz" , sha256 = "65782f0a10a4b455af9c6baab7040e2f537520caa2ec2092805cdfd36863b247"},
+    { url = "http://127.0.0.1:8932/libxkbcommon-1.13.1.tar.gz", sha256 = "6802621c81b674e468d2346a8f6d9a48ba5c154b72434a1c9e1a3eaa29f36fb5" },
 ]
 patches = []
 
 [build]
 system = "raw"
 steps = [
-    "# converted from gozjaro-pkgs PKGBUILD libxkbcommon (build + package)",
-    "# source top dir \"libxkbcommon-1.7.0\" is stripped by the builder — paths below are flat",
-    "",
-    "meson setup \".\" build \\",
-    "--prefix=/usr \\",
-    "--buildtype=release \\",
-    "-Denable-docs=false \\",
-    "-Denable-wayland=true \\",
-    "-Denable-x11=false",
-    "ninja -C build",
-    "",
-    "",
-    "DESTDIR=\"$DESTDIR\" ninja -C build install",
+    "export PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig",
+    "meson setup build --prefix=/usr --libdir=lib -Ddefault_library=shared -Denable-x11=true",
+    "meson compile -C build",
+    "DESTDIR=$DESTDIR meson install -C build",
 ]
 
 [install]

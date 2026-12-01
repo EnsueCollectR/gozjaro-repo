@@ -1,0 +1,25 @@
+[package]
+name = "libpciaccess"
+version = "0.19"
+release = 1
+desc = "Generic access to the PCI bus and devices (libpciaccess)"
+license = "MIT"
+depends = ["zlib"]
+build_depends = ["meson", "ninja", "zlib"]
+
+[source]
+urls = [{ url = "http://127.0.0.1:8931/libpciaccess-0.19.tar.gz", sha256 = "a2b9a484d928750e44a8016d6d8bdac2cf9d3f690d7a94a9288279de0b607c98" }]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "meson setup build --prefix=/usr --sysconfdir=/etc --localstatedir=/var --buildtype=release",
+    "ninja -C build",
+    "DESTDIR=$DESTDIR ninja -C build install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

@@ -1,0 +1,28 @@
+[package]
+name = "systemd-pam"
+version = "256.11"
+release = 1
+desc = "systemd PAM module (pam_systemd) for logind session registration"
+depends = ["systemd"]
+build_depends = ["pam"]
+
+[source]
+urls = [
+    { url = "https://github.com/systemd/systemd/archive/v256.11/systemd-256.11.tar.gz", sha256 = "5038424744b2ed8c1d7ecc75b00eeffe68528f9789411da60f199d65762d9ba5" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "sed -i -e \"s/want_tests != .no./false/\" test/meson.build 2>/dev/null || true",
+    "mkdir -v build && cd build",
+    "meson setup .. --prefix=/usr --buildtype=release -Dc_args=-Wno-override-init --wrap-mode=nofallback -Dmode=release -Ddev-kvm-mode=0660 -Dlink-udev-shared=true -Dlogind=true -Dvconsole=true -Dhwdb=true -Dpam=enabled -Dpolkit=disabled -Daudit=disabled -Dapparmor=disabled -Dselinux=disabled -Dseccomp=disabled -Dsmack=false -Dxkbcommon=disabled -Dpcre2=disabled -Dglib=disabled -Dgnutls=disabled -Dopenssl=enabled -Dcryptolib=openssl -Dgcrypt=disabled -Dlz4=disabled -Dzstd=enabled -Dxz=enabled -Dzlib=enabled -Dbzip2=enabled -Dtests=false -Dman=disabled -Dhtml=disabled -Ddbus=enabled -Dblkid=enabled -Dkmod=enabled -Ddefault-hierarchy=unified -Dsplit-bin=false -Dinstall-sysconfdir=true",
+    "ninja -C . pam_systemd.so 2>&1 | tail -6",
+    "pamso=$(find src/login -maxdepth 1 -name \"pam_systemd.so.*\" | head -1); echo \"pamso=$pamso\"; DESTDIR=\"$DESTDIR\" install -Dm755 \"$pamso\" \"/usr/lib/security/$(basename \"$pamso\")\"; DESTDIR=\"$DESTDIR\" ln -sf \"$(basename \"$pamso\")\" /usr/lib/security/pam_systemd.so",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

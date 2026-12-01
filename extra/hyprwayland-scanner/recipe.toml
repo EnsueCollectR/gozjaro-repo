@@ -1,0 +1,28 @@
+[package]
+name = "hyprwayland-scanner"
+version = "62e62c1"
+release = 1
+desc = "Wayland protocol scanner for Hyprland"
+license = "MIT"
+depends = ["pugixml", "wayland-protocols"]
+build_depends = ["cmake", "pugixml", "wayland-protocols"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/hyprwayland-scanner-62e62c1.tar.gz", sha256 = "75c485bf9a77e583b8f3ea6c843669f6217e5324a6ffffe2e5bdb03f643ec054" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr",
+    "cmake --build build -j$(nproc)",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

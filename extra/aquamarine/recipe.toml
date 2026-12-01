@@ -1,0 +1,28 @@
+[package]
+name = "aquamarine"
+version = "ca1a485"
+release = 1
+desc = "EGL/GBM graphics library for Hyprland"
+license = "MIT"
+depends = ["hyprutils", "hyprwayland-scanner", "glslang", "pixman"]
+build_depends = ["systemd", "cmake", "hyprutils", "hyprwayland-scanner", "glslang", "pixman", "wayland"]
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/aquamarine-ca1a485.tar.gz", sha256 = "cbfc775cc7cff2b31eeed7d802f1b78a990d81e32dc782f094058805443dd733" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig",
+    "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DGLES_VERSION=GLES3 -DAQUAMARINE_PLATFORM=GBM",
+    "cmake --build build -j$(nproc)",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

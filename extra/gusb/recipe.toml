@@ -1,0 +1,27 @@
+[package]
+name = "gusb"
+version = "0.4.9"
+release = 1
+desc = "libgusb - USB hotplug discovery via libusb (colord dep)"
+license = "MIT"
+depends = ["glib", "libusb", "json-glib"]
+build_depends = []
+
+[source]
+urls = [
+    { url = "https://github.com/hughsie/libgusb/archive/refs/tags/0.4.9.tar.gz", sha256 = "aa1242a308183d4ca6c2e8c9e3f2e345370b94308ef2d4b6e9c10d5ff6d7763e" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "meson setup . build -Dprefix=/usr -Dlibdir=lib -Ddocs=false -Dvapi=false -Dintrospection=false",
+    "ninja -C build",
+    "DESTDIR=\"$DESTDIR\" ninja -C build install"
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

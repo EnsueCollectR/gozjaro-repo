@@ -1,0 +1,27 @@
+[package]
+name = "libvorbis"
+version = "1.4.0"
+release = 1
+desc = "libvorbis - Vorbis audio codec + vorbisfile (xiph)"
+license = "BSD-3-Clause"
+depends = []
+build_depends = []
+
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/libvorbis.tar.gz", sha256 = "67b573a6b257c354528ef080ac77f3618611597cfc2eda4fd0938e52af871813" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DCMAKE_BUILD_TYPE=Release",
+    "cmake --build build -j",
+    "DESTDIR=$DESTDIR cmake --install build",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []

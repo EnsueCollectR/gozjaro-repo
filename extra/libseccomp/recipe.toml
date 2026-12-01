@@ -1,0 +1,27 @@
+[package]
+name = "libseccomp"
+version = "2.6.1"
+release = 1
+desc = "libseccomp (seccomp BPF helper library)"
+license = "LGPL-2.1-only"
+depends = []
+build_depends = []
+
+[source]
+urls = [
+    { url = "https://github.com/seccomp/libseccomp/releases/download/v2.6.1/libseccomp-2.6.1.tar.gz", sha256 = "501f66c667225d53791b97e1d7cf85ab764c297d04881f60f38f451c4b0ee1be" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "./configure --prefix=/usr --libdir=/usr/lib --enable-attr --enable-sym",
+    "make -j4",
+    "DESTDIR=\"$DESTDIR\" make install",
+]
+
+[install]
+post = ["ldconfig"]
+files = "auto"
+backup = []

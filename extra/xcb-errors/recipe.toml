@@ -1,0 +1,24 @@
+[package]
+name = "xcb-errors"
+version = "1.0.1"
+release = 1
+desc = "libxcb-errors - human-readable XCB error/event names"
+license = "MIT"
+depends = []
+build_depends = ["xcb"]
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/xcb-errors.tar.gz", sha256 = "cfbd3b022bdb27a6921a4abd6b41f4071b4e4960447598abd30955d3454f4d99" },
+]
+patches = []
+[build]
+system = "raw"
+steps = [
+    "./configure --prefix=/usr --libdir=/usr/lib",
+    "make -j",
+    "DESTDIR=$DESTDIR make install",
+]
+[install]
+post = []
+files = "auto"
+backup = []

@@ -1,0 +1,26 @@
+[package]
+name = "udis86"
+version = "1.7.2"
+release = 1
+desc = "udis86 - user-space 86box (hyprwm)"
+license = "MIT"
+depends = []
+build_depends = []
+[source]
+urls = [
+    { url = "http://127.0.0.1:8932/udis86.tar.gz", sha256 = "09d21fb1f4fff9c71c18855bfa87cebba8f44d8fa928684073e6b93b26c88eb6" },
+]
+patches = []
+[build]
+system = "raw"
+steps = [
+    "export PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig",
+    "autoreconf -fi",
+    "./configure --prefix=/usr --libdir=/usr/lib",
+    "make -j",
+    "DESTDIR=$DESTDIR make install",
+]
+[install]
+post = []
+files = "auto"
+backup = []

@@ -1,38 +1,28 @@
 [package]
 name = "sqlite"
-version = "3.47.2"
-release = 1
-desc = "A C library that implements an SQL database engine"
-license = "LicenseRef-PublicDomain"
-depends = ["zlib", "readline"]
+version = "3.45.3"
+release = 2
+desc = "SQLite database engine (with SQLITE_3 symbol versioning)"
+license = "public-domain"
+depends = []
 build_depends = []
 
 [source]
 urls = [
-    { url = "https://www.sqlite.org/2024/sqlite-autoconf-3470200.tar.gz" , sha256 = "f1b2ee412c28d7472bc95ba996368d6f0cdcf00362affdadb27ed286c179540b"},
+    { url = "https://sqlite.org/2024/sqlite-autoconf-3450300.tar.gz", sha256 = "b2809ca53124c19c60f42bf627736eae011afdcc205bb48270a5ee9a38191531" },
 ]
 patches = []
 
 [build]
 system = "raw"
 steps = [
-    "# converted from gozjaro-pkgs PKGBUILD sqlite (build + package)",
-    "# source top dir \"sqlite-autoconf-3470200\" is stripped by the builder — paths below are flat",
-    "",
-    "cd \".\"",
-    "./configure \\",
-    "--prefix=/usr \\",
-    "--enable-fts5 \\",
-    "--enable-json1 \\",
-    "CFLAGS=\"-DSQLITE_ENABLE_UNLOCK_NOTIFY=1 -DSQLITE_ENABLE_DBSTAT_VTAB=1\"",
-    "make",
-    "",
-    "",
-    "cd \".\"",
-    "make DESTDIR=\"$DESTDIR\" install",
+    "./configure --prefix=/usr --libdir=/usr/lib --enable-fts5 --enable-json1",
+    "make -j4",
+    "cat > /tmp/sqlmap <<'M'\nSQLITE_3 {\n  global:\n    sqlite3_*;\n  local:\n    *;\n};\nM\ngcc -shared .libs/sqlite3.o -lz -lm -Wl,-soname,libsqlite3.so.0 -Wl,--version-script=/tmp/sqlmap -o .libs/libsqlite3.so.0.8.6",
+    "DESTDIR=\"$DESTDIR\" make install",
 ]
 
 [install]
-post = []
+post = ["ldconfig"]
 files = "auto"
 backup = []

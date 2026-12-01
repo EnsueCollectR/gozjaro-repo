@@ -1,0 +1,29 @@
+[package]
+name = "gdk-pixbuf"
+version = "2.42.0"
+release = 1
+desc = "GDK image loading and scaling library"
+license = "LGPL"
+depends = ["glib2"]
+build_depends = ["meson", "ninja", "glib2", "gobject-introspection", "libpng", "jpeg", "libtiff"]
+
+[source]
+urls = [
+    { url = "https://download.gnome.org/sources/gdk-pixbuf/2.42/gdk-pixbuf-2.42.0.tar.xz", sha256 = "73441338d1a901dc7a3940113cb0aac22776b2832f7eab8f8ec7ec5755adaec7" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    "meson setup . build --prefix=/usr --buildtype=release -Dintrospection=enabled -Dman=false -Ddocs=false -Dgtk_doc=false",
+    "ninja -C build",
+    "",
+    "",
+    "DESTDIR=\"$DESTDIR\" ninja -C build install",
+]
+
+[install]
+post = []
+files = "auto"
+backup = []
