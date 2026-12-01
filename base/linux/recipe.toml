@@ -1,8 +1,8 @@
 [package]
 name = "linux"
 version = "7.3.5"
-release = 3
-desc = "Pre-built GozJaro Linux kernel 7.3.5: vmlinuz + /lib/modules + System.map + config + firmware. Installing this package updates the running system's kernel ('gozpak get linux'). Post-install regenerates the GRUB boot entry via the grub-mkconfig registry hook (skipped, non-fatal, if grub-mkconfig is absent)."
+release = 4
+desc = "Pre-built GozJaro Linux kernel 7.3.5: vmlinuz + /lib/modules + System.map + config + firmware. Installing this package updates the running system's kernel ('gozpak get linux'). Post-install builds /boot/initrd-<kver>.img via the initramfs registry hook, then regenerates the GRUB boot entry via the grub-mkconfig hook (both non-fatal)."
 license = "GPL-2.0-only"
 depends = []
 build_depends = []
@@ -10,6 +10,9 @@ build_depends = []
 [source]
 urls = [
     { url = "https://www.kernel.org/pub/linux/kernel/v7.x/linux-$VERSION.tar.xz", sha256 = "8f293f83d54f0b7b9be56863ebc5e4ea79d73e530b4ae55c572be97ef39f0990" },
+    # initramfs builder (same pinned copy as gozjaro-installer), used by the
+    # 'initramfs' post-install hook via gozjaro-update-initramfs.
+    { url = "https://raw.githubusercontent.com/Gozjaro/gozjaro-installer-rs/installer-v4/scripts/gozjaro-build-initramfs.sh", sha256 = "47e22852a813ffd45aee6e49bfbf2467bf9ff0e1b8df58550b6142815516b023" },
 ]
 patches = []
 
@@ -30,9 +33,14 @@ steps = [
     # system — drop it last so nothing re-links it. External module builds
     # use linux-headers + the source tarball.
     "rm -f \"$DESTDIR/lib/modules/$VERSION/build\"",
+    # r4: initramfs hook support (see [install].post)
+    "install -Dm755 gozjaro-build-initramfs.sh \"$DESTDIR/usr/lib/gozjaro/build-initramfs\"",
+    "install -Dm755 \"$RECIPE_DIR/gozjaro-update-initramfs\" \"$DESTDIR/usr/sbin/gozjaro-update-initramfs\"",
 ]
 
 [install]
-post = ["grub-mkconfig"]
+# initramfs (re)builds /boot/initrd-<kver>.img, then grub-mkconfig writes
+# /boot/grub/grub.cfg. Needs a gozpak with the 'initramfs' registry hook.
+post = ["initramfs", "grub-mkconfig"]
 files = "auto"
 backup = []

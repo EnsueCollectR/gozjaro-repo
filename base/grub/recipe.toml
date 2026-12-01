@@ -3,7 +3,7 @@ name = "grub"
 version = "2.14"
 release = 5
 arch = "x86_64"
-desc = "GRUB 2.14 bootloader userland: grub-mkconfig / grub-install / grub-mkrescue + x86_64-efi platform modules. Provides the grub-mkconfig tool so the gozpak install-side hook (grub-mkconfig) can regenerate the boot entry after kernel installs. i386-pc MBR stays at its natural 0x7C00 link base; the i386-pc kernel image is pinned to an exact 0x9000 entry via a scoped kernel_exec_LDFLAGS append (r2 global TARGET_IMG_LDFLAGS pin also dragged the MBR to 0x9000, breaking legacy BIOS disk boot).
+desc = "GRUB 2.14 bootloader userland: grub-mkconfig / grub-install / grub-mkrescue + x86_64-efi platform modules. Provides the grub-mkconfig tool so the gozpak install-side hook (grub-mkconfig) can regenerate the boot entry after kernel installs. i386-pc MBR stays at its natural 0x7C00 link base; the i386-pc kernel image is pinned to an exact 0x9000 entry via a scoped kernel_exec_LDFLAGS append (r2 global TARGET_IMG_LDFLAGS pin also dragged the MBR to 0x9000, breaking legacy BIOS disk boot)."
 license = "GPL-3.0-or-later"
 depends = ["glib2", "zlib"]
 
@@ -32,7 +32,8 @@ steps = [
 # it). A global TARGET_IMG_LDFLAGS (r2) drags boot.img (the MBR, which must
 # stay at its .org 0x7C00) to 0x9000 as well: the MBR real_start self-jump
 # then lands in zeroed RAM and legacy BIOS boot hangs (SeaBIOS IRQ0 storm).
-"sed -i 's/^\(kernel_exec_LDFLAGS.*\),0x9000.*$/\1,0x9000 -Wl,-N -Wl,-Ttext,0x9000/' grub-core/Makefile.core.am",
+# (TOML literal string: the sed backslashes are not valid basic-string escapes)
+'''sed -i 's/^\(kernel_exec_LDFLAGS.*\),0x9000.*$/\1,0x9000 -Wl,-N -Wl,-Ttext,0x9000/' grub-core/Makefile.core.am''',
 # dash-safe single-purpose lines; LFS-style configure generates the
 # grub-mkconfig script by default (no special flag needed)
 "./configure --prefix=/usr --sysconfdir=/etc --libdir=/usr/lib --with-platforms=x86_64-efi,i386-pc --enable-grub2 --disable-werror",

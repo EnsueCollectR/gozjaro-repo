@@ -1,0 +1,35 @@
+#!/bin/sh
+# gozjaro-update-initramfs — gozpak 'initramfs' post-install hook.
+#
+# For every installed kernel (/boot/vmlinuz-<kver> + /lib/modules/<kver>
+# with modules.dep), (re)build /boot/initrd-<kver>.img when it is missing
+# or older than the kernel image or its modules.dep. Runs before the
+# grub-mkconfig hook, so the regenerated boot entry picks the initrd up.
+#
+# The builder is gozjaro-build-initramfs from gozjaro-installer-rs; the
+# installer package puts it at /usr/sbin, the linux package carries its
+# own copy at /usr/lib/gozjaro/build-initramfs.
+set -u
+
+builder=
+for b in /usr/sbin/gozjaro-build-initramfs /usr/lib/gozjaro/build-initramfs; do
+    if [ -x "$b" ]; then builder=$b; break; fi
+done
+if [ -z "$builder" ]; then
+    echo "gozjaro-update-initramfs: no initramfs builder found" >&2
+    exit 1
+fi
+
+rc=0
+for d in /lib/modules/*/; do
+    [ -d "$d" ] || continue
+    kver=$(basename "$d")
+    kernel=/boot/vmlinuz-$kver
+    [ -f "$kernel" ] && [ -f "$d/modules.dep" ] || continue
+    img=/boot/initrd-$kver.img
+    if [ ! -f "$img" ] || [ "$kernel" -nt "$img" ] || [ "$d/modules.dep" -nt "$img" ]; then
+        echo "gozjaro-update-initramfs: building $img"
+        "$builder" "$kver" || { echo "gozjaro-update-initramfs: failed for $kver" >&2; rc=1; }
+    fi
+done
+exit $rc
