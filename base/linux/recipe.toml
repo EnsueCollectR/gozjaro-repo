@@ -4,7 +4,7 @@ version = "7.3.5"
 release = 4
 desc = "Pre-built GozJaro Linux kernel 7.3.5: vmlinuz + /lib/modules + System.map + config (firmware comes from the linux-firmware package). Installing this package updates the running system's kernel ('gozpak get linux'). Post-install builds /boot/initrd-<kver>.img via the initramfs registry hook, then regenerates the GRUB boot entry via the grub-mkconfig hook (both non-fatal)."
 license = "GPL-2.0-only"
-depends = ["kmod", "linux-firmware"]
+depends = ["cpio", "kmod", "linux-firmware"]
 build_depends = []
 
 [source]

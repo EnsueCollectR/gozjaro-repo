@@ -1,7 +1,7 @@
 [package]
 name = "gozjaro-base"
 version = "26.11"
-release = 1
+release = 2
 arch = "any"
 desc = "GozJaro 26.11 LFS base system meta-package. Declares via provides the base packages the running LFS system supplies (glibc, bash, coreutils, gcc, ...), so gozpak dependency resolution can satisfy depends on them without them being in the repo. Contains no files; install it on every GozJaro system before installing repo packages that depend on the LFS base."
 license = "MIT"
@@ -18,6 +18,7 @@ provides = [
 "bzip2",
 "check",
 "coreutils",
+"cpio",
 "curl",
 "dbus",
 "diffutils",
