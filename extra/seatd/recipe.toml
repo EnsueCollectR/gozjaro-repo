@@ -9,7 +9,7 @@ build_depends = ["meson", "ninja"]
 
 [source]
 urls = [
-    { url = "https://codeberg.org/fdnx/seatd/archive/refs/tags/seatd-0.9.3.tar.xz", sha256 = "1d3aa3e4ad0adcd0930d055e4cc2acc7653b4fac93152c62fd67d47fd14f4289" },
+    { url = "https://github.com/kennylevinsen/seatd/archive/refs/tags/0.9.3.tar.gz", sha256 = "302564d54d8e28191fadfd734f2675ecb0c9e0615a58011b89ef15dfa4dbaa96" },
 ]
 patches = []
 
